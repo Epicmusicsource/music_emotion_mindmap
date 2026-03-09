@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Emotion Mindmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        .mindmap-container {
+            position: relative;
+            width: 2000px;
+            height: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .center-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 20px;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .emotion-group {
+            position: absolute;
+            padding: 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .emotion-group:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .emotion-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .music-item {
+            background: rgba(255, 255, 255, 0.2);
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Màu sắc theo cảm xúc */
+        .intense-red {
+            background: linear-gradient(135deg, #ff416c, #ff4757);
+        }
+
+        .peaceful-blue {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .energetic-yellow {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .mystical-purple {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+        }
+
+        .nature-green {
+            background: linear-gradient(135deg, #d299c2, #fef9d7);
+        }
+
+        .noble-gold {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        }
+
+        .dramatic-orange {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+        }
+
+        .spiritual-cyan {
+            background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+        }
+
+        /* Vị trí các nhóm cảm xúc */
+        .group-1 {
+            top: 260px;
+            left: 50px;
+        }
+
+        .group-2 {
+            top: 460px;
+            left: 50px;
+        }
+
+        .group-3 {
+            top: 660px;
+            left: 50px;
+        }
+
+        .group-4 {
+            top: 860px;
+            left: 50px;
+        }
+
+        .group-5 {
+            top: 1060px;
+            left: 50px;
+        }
+
+        .group-6 {
+            top: 1220px;
+            left: 50px;
+        }
+
+        .group-7 {
+            top: 1340px;
+            left: 50px;
+        }
+
+        .group-8 {
+            top: 1460px;
+            left: 50px;
+        }
+
+        /* Connecting lines */
+        .connection {
+            position: absolute;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 1;
+        }
+
+        .legend {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 12px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .center-node {
+            animation: pulse 2s infinite;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 20;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mindmap-container">
+        <!-- Center Node -->
+        <div class="center-node">
+            🎵 MUSIC<br>GENRES<br>🎵
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <h3>🎨 Bảng Màu Cảm Xúc</h3>
+            <div class="legend-item">
+                <div class="legend-color intense-red"></div>
+                <span>🔥 Căng Thẳng / Kích Thích</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color peaceful-blue"></div>
+                <span>🌊 Bình Yên / Thiền Định</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color energetic-yellow"></div>
+                <span>⚡ Năng Lượng / Hứng Khởi</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color mystical-purple"></div>
+                <span>🔮 Huyền Bí / Ma Thuật</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color nature-green"></div>
+                <span>🌿 Tự Nhiên / Dân Gian</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color noble-gold"></div>
+                <span>👑 Cao Quý / Hùng Tráng</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color dramatic-orange"></div>
+                <span>🎭 Kịch Tính / Cảm Xúc</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color spiritual-cyan"></div>
+                <span>🙏 Tâm Linh / Thánh Thiêng</span>
+            </div>
+        </div>
+
+        <!-- Emotion Groups -->
+        <div class="emotion-group intense-red group-1">
+            <div class="emotion-title">🔥 CĂNG THẲNG & KỊCH TÍNH</div>
+            <div class="music-item">Epic Battle Music</div>
+            <div class="music-item">Epic War Music</div>
+            <div class="music-item">Epic Viking Music</div>
+            <div class="music-item">Epic Dramatic Music</div>
+        </div>
+
+        <div class="emotion-group energetic-yellow group-2">
+            <div class="emotion-title">⚡ NĂNG LƯỢNG & ĐỘNG LỰC</div>
+            <div class="music-item">Epic Motivational</div>
+            <div class="music-item">Epic Heroic Music</div>
+            <div class="music-item">African Drums Music</div>
+            <div class="music-item">Epic Hybrid Music</div>
+        </div>
+
+        <div class="emotion-group mystical-purple group-3">
+            <div class="emotion-title">🔮 HUYỀN BÍ & MA THUẬT</div>
+            <div class="music-item">Epic Fantasy Music</div>
+            <div class="music-item">Epic Space Music</div>
+            <div class="music-item">Epic Oriental Music</div>
+            <div class="music-item">Epic Celtic Music</div>
+        </div>
+
+        <div class="emotion-group peaceful-blue group-4">
+            <div class="emotion-title">🌊 BÌNH YÊN & THIỀN ĐỊNH</div>
+            <div class="music-item">Flute Music</div>
+            <div class="music-item">Piano: Neoclassical</div>
+            <div class="music-item">Japanese Taiko Music</div>
+            <div class="music-item">Gregorian Chants</div>
+        </div>
+
+        <div class="emotion-group nature-green group-5">
+            <div class="emotion-title">🌿 TỰ NHIÊN & PHIÊU LƯU</div>
+            <div class="music-item">Epic Pirate Music</div>
+            <div class="music-item">Tribal Drums Music</div>
+            <div class="music-item">Medieval Music</div>
+        </div>
+
+        <div class="emotion-group noble-gold group-6">
+            <div class="emotion-title">👑 CAO QUÝ & HÙNG VĨ</div>
+            <div class="music-item">Epic Classical Music</div>
+            <div class="music-item">Epic Choir Music</div>
+        </div>
+
+        <div class="emotion-group dramatic-orange group-7">
+            <div class="emotion-title">🎭 CẢM XÚC & KỊCH TÍNH</div>
+            <div class="music-item">Epic Emotional Music</div>
+            <div class="music-item">Epic Anime Music</div>
+        </div>
+
+        <div class="emotion-group spiritual-cyan group-8">
+            <div class="emotion-title">🙏 TÂM LINH & THÁNH THIÊNG</div>
+            <div class="music-item">Epic Choir Music</div>
+            <div class="music-item">Gregorian Chants</div>
+        </div>
+
+        <!-- Connecting Lines -->
+        <div class="connection" style="top: 600px; left: 500px; width: 300px; transform: rotate(45deg);"></div>
+        <div class="connection" style="top: 600px; right: 500px; width: 300px; transform: rotate(-45deg);"></div>
+        <div class="connection" style="top: 300px; left: 600px; width: 200px; transform: rotate(90deg);"></div>
+        <div class="connection" style="bottom: 300px; left: 600px; width: 200px; transform: rotate(90deg);"></div>
+
+        <!-- Tooltip -->
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        // Interactive features
+        const emotionGroups = document.querySelectorAll('.emotion-group');
+        const tooltip = document.getElementById('tooltip');
+
+        emotionGroups.forEach(group => {
+            group.addEventListener('mouseenter', (e) => {
+                const title = group.querySelector('.emotion-title').textContent;
+                const items = Array.from(group.querySelectorAll('.music-item'))
+                    .map(item => item.textContent)
+                    .join(', ');
+
+                tooltip.innerHTML = `<strong>${title}</strong><br>Thể loại: ${items}`;
+                tooltip.style.display = 'block';
+                tooltip.style.left = e.pageX + 10 + 'px';
+                tooltip.style.top = e.pageY + 10 + 'px';
+            });
+
+            group.addEventListener('mouseleave', () => {
+                tooltip.style.display = 'none';
+            });
+
+            group.addEventListener('mousemove', (e) => {
+                tooltip.style.left = e.pageX + 10 + 'px';
+                tooltip.style.top = e.pageY + 10 + 'px';
+            });
+
+            // Click animation
+            group.addEventListener('click', () => {
+                group.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    group.style.transform = 'scale(1.05)';
+                }, 200);
+            });
+        });
+
+        // Add floating animation to music items
+        const musicItems = document.querySelectorAll('.music-item');
+        musicItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateY(-3px)';
+                item.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateY(0)';
+                item.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
